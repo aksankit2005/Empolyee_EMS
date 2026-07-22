@@ -48,60 +48,73 @@ const CreateTask = () => {
   }
 
   return (
-    <div className="p-5 bg-[#1c1c1c] mt-7 rounded">
-      <form onSubmit={submitHandler} className="flex flex-wrap w-full items-start justify-between">
-        <div className="w-1/2">
-          <h3 className="text-sm text-gray-300 mb-0.5">Task title</h3>
-          <input 
-            value={taskTitle} 
-            onChange={(e) => setTaskTitle(e.target.value)} 
-            className="text-sm py-1 px-2 w-4/5 rounded outline-none bg-transparent border-[1px] border-gray-400 mb-4"  
-            type="text" 
-            placeholder="Make a Task"
-            required
-          />
+    <div className="p-8 bg-white border border-slate-100 mt-7 rounded-2xl shadow-sm">
+      <h2 className="text-xl font-bold text-slate-800 mb-6 flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-5 h-5 text-emerald-500">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+        </svg>
+        Create New Task
+      </h2>
+      <form onSubmit={submitHandler} className="flex flex-wrap w-full items-start justify-between gap-6">
+        <div className="flex-1 min-w-[300px] space-y-4">
           <div>
-            <h3 className="text-sm text-gray-300 mb-0.5">Date</h3>
+            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Task title</label>
+            <input 
+              value={taskTitle} 
+              onChange={(e) => setTaskTitle(e.target.value)} 
+              className="text-sm py-3 px-4 w-full rounded-xl outline-none bg-slate-50 border border-slate-200 text-slate-800 focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all duration-200"  
+              type="text" 
+              placeholder="Make a Task"
+              required
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Date</label>
             <input 
               value={taskDate} 
               onChange={(e) => setTaskDate(e.target.value)} 
-              className="text-sm py-1 px-2 w-4/5 rounded outline-none bg-transparent border-[1px] border-gray-400 mb-4" 
+              className="text-sm py-3 px-4 w-full rounded-xl outline-none bg-slate-50 border border-slate-200 text-slate-800 focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all duration-200" 
               type="date"
               required
             />
           </div>
           <div>
-            <h3 className="text-sm text-gray-300 mb-0.5">Asign to</h3>
+            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Assign to</label>
             <input 
               value={asignTo} 
               onChange={(e) => setAsignTo(e.target.value)} 
-              className="text-sm py-1 px-2 w-4/5 rounded outline-none bg-transparent border-[1px] border-gray-400 mb-4" 
+              className="text-sm py-3 px-4 w-full rounded-xl outline-none bg-slate-50 border border-slate-200 text-slate-800 focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all duration-200" 
               type="text" 
-              placeholder="Enter a employee name"
+              placeholder="Enter employee name"
               required
             />
           </div>
           <div>
-            <h3 className="text-sm text-gray-300 mb-0.5">Category</h3>
+            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Category</label>
             <input 
               value={category} 
               onChange={(e) => setCategory(e.target.value)} 
-              className="text-sm py-1 px-2 w-4/5 rounded outline-none bg-transparent border-[1px] border-gray-400 mb-4" 
+              className="text-sm py-3 px-4 w-full rounded-xl outline-none bg-slate-50 border border-slate-200 text-slate-800 focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all duration-200" 
               type="text" 
               placeholder="design, dev etc"
               required
             />
           </div>
         </div>
-        <div className="w-2/5 flex flex-col items-start">
-          <h3 className="text-sm text-gray-300 mb-0.5">Description</h3>
-          <textarea 
-            value={taskDescription} 
-            onChange={(e) => setTaskDescription(e.target.value)} 
-            className="w-full h-44 text-sm py-2 px-4 rounded outline-none bg-transparent border-[1px] border-gray-400" 
-            required
-          ></textarea>
-          <button className="bg-emerald-500 py-3 hover:bg-emerald-800 px-5 rounded text-sm mt-4 w-full">Create Task</button>
+        <div className="flex-1 min-w-[300px] flex flex-col justify-between">
+          <div className="mb-4">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Description</label>
+            <textarea 
+              value={taskDescription} 
+              onChange={(e) => setTaskDescription(e.target.value)} 
+              className="w-full h-[220px] text-sm py-3 px-4 rounded-xl outline-none bg-slate-50 border border-slate-200 text-slate-800 focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all duration-200 resize-none" 
+              required
+              placeholder="Detailed task description..."
+            ></textarea>
+          </div>
+          <button className="bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-3.5 px-5 rounded-xl cursor-pointer hover:shadow-lg hover:shadow-emerald-500/20 active:scale-95 transition-all duration-200 w-full">
+            Create Task
+          </button>
         </div>
       </form>
     </div>
